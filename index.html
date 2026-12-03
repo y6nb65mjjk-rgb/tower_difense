@@ -126,7 +126,6 @@ function makeUnit(type,side,x){
  const ally=side==='ally';
  const data=ally?allyTypes[type]:type;
  const el=document.createElement('div');el.className='unit '+side;el.textContent=data.icon;
- const tag=document.createElement('small');tag.textContent=data.name;el.appendChild(tag);field.appendChild(el);
  const mult=stage===1?1:1+(stage-1)*.18;
  const u={type,side,data,hp:data.hp* (ally?1:mult),maxHp:data.maxHp||data.hp* (ally?1:mult),atk:data.atk*(ally?1:mult),speed:data.speed,range:data.range,rate:data.rate,cool:0,x,el,dead:false};
  if(!ally){u.reward=data.reward;u.maxHp=data.hp*mult;}
